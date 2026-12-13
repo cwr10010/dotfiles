@@ -3,7 +3,7 @@ for brew in /opt/homebrew/bin/brew /usr/local/bin/brew
     if test -x $brew
         $brew shellenv fish | source
         set -l ruby ($brew --prefix)/opt/ruby/bin
-        test -d $ruby; and fish_add_path -g $ruby
+        test -d $ruby; and fish_add_path -gP $ruby
         break
     end
 end

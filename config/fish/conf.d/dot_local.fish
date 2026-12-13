@@ -1,2 +1,2 @@
-set -x LOCAL "$HOME/.local"
-set -x PATH $LOCAL/bin $PATH 
+set -gx LOCAL $HOME/.local
+fish_add_path -gP $LOCAL/bin

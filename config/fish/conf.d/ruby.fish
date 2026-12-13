@@ -1,3 +1,3 @@
-# setup golang here
-set -x GEM_HOME "$HOME/.gem"
-set -x PATH $GEM_HOME/bin $GEM_HOME/ruby/2.6.0/bin $PATH
+# setup ruby here
+set -gx GEM_HOME $HOME/.gem
+fish_add_path -gP $GEM_HOME/bin
