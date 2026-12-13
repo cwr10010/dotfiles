@@ -1,5 +1,5 @@
 -- the LazyVim dotnet extra is only used for C#, F# is switched off.
--- The language server is the Roslyn one from easy-dotnet, not omnisharp.
+-- Language server and debugger come from easy-dotnet, not from Mason.
 return {
   {
     "neovim/nvim-lspconfig",
@@ -10,8 +10,21 @@ return {
     "mason-org/mason.nvim",
     opts = function(_, opts)
       opts.ensure_installed = vim.tbl_filter(function(tool)
-        return tool ~= "fantomas"
+        return tool ~= "fantomas" and tool ~= "netcoredbg"
       end, opts.ensure_installed or {})
+    end,
+  },
+  -- easy-dotnet bundles netcoredbg, drop the extra's entries for Mason's one
+  {
+    "mfussenegger/nvim-dap",
+    opts = function()
+      local dap = require("dap")
+      dap.adapters.netcoredbg = nil
+      for _, lang in ipairs({ "cs", "fsharp", "vb" }) do
+        dap.configurations[lang] = vim.tbl_filter(function(config)
+          return config.type ~= "netcoredbg"
+        end, dap.configurations[lang] or {})
+      end
     end,
   },
   {
