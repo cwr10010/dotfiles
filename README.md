@@ -50,6 +50,17 @@ Install the C# server used by easy-dotnet (needs the .NET SDK):
 
     dotnet tool install -g EasyDotnet
 
+### AI chat in Neovim
+
+sidekick.nvim runs Claude Code or the Copilot CLI inside Neovim. Each machine
+uses one of them, install the one you need and log in inside the CLI:
+
+    npm install -g @anthropic-ai/claude-code   # claude
+    npm install -g @github/copilot             # copilot
+
+`<leader>aa` toggles the chat, `<leader>af` sends the file, `<leader>av` the
+selection. If both are installed, `claude` is used.
+
 ### Notes
 
 `install.sh` does not install these, although parts of the configuration need them:
