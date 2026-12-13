@@ -36,27 +36,4 @@ return {
       },
     },
   },
-  -- language servers; needs its own config as long as nvim-lspconfig.lua replaces LazyVim's
-  {
-    "mason-org/mason-lspconfig.nvim",
-    opts = {
-      ensure_installed = {
-        "lua_ls",
-        "gradle_ls",
-        "kotlin_language_server",
-        "docker_compose_language_service",
-        "dockerls",
-        "cssls",
-        "ts_ls",
-        "helm_ls",
-        "yamlls",
-        "pyright",
-        "jdtls",
-        "omnisharp",
-      },
-    },
-    config = function(_, opts)
-      require("mason-lspconfig").setup(opts)
-    end,
-  },
 }
