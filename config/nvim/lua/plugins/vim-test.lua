@@ -3,10 +3,15 @@ return {
   dependencies = {
     "preservim/vimux",
   },
-  vim.keymap.set("n", "<leader>tt", ":TestNearest<CR>"),
-  vim.keymap.set("n", "<leader>tT", ":TestFile<CR>"),
-  vim.keymap.set("n", "<leader>ta", ":TestSuite<CR>"),
-  vim.keymap.set("n", "<leader>tl", ":TestLast<CR>"),
-  vim.keymap.set("n", "<leader>tg", ":TestVisit<CR>"),
-  vim.cmd("let test#strategy = 'vimux'"),
+  cmd = { "TestNearest", "TestFile", "TestSuite", "TestLast", "TestVisit" },
+  keys = {
+    { "<leader>tt", "<cmd>TestNearest<cr>", desc = "Test Nearest" },
+    { "<leader>tT", "<cmd>TestFile<cr>", desc = "Test File" },
+    { "<leader>ta", "<cmd>TestSuite<cr>", desc = "Test Suite" },
+    { "<leader>tl", "<cmd>TestLast<cr>", desc = "Test Last" },
+    { "<leader>tg", "<cmd>TestVisit<cr>", desc = "Test Visit" },
+  },
+  init = function()
+    vim.g["test#strategy"] = "vimux"
+  end,
 }

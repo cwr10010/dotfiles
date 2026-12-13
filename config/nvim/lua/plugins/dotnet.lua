@@ -1,9 +1,11 @@
--- the LazyVim dotnet extra is only used for C#, F# is switched off
+-- the LazyVim dotnet extra is only used for C#, F# is switched off.
+-- The language server is the Roslyn one from easy-dotnet, not omnisharp.
 return {
   {
     "neovim/nvim-lspconfig",
-    opts = { servers = { fsautocomplete = { enabled = false } } },
+    opts = { servers = { fsautocomplete = { enabled = false }, omnisharp = { enabled = false } } },
   },
+  { "Hoffs/omnisharp-extended-lsp.nvim", enabled = false },
   {
     "mason-org/mason.nvim",
     opts = function(_, opts)
