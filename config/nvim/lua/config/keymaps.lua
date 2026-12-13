@@ -14,3 +14,5 @@ vim.keymap.set("n", "<leader>nd", "<cmd>NoiceDismiss<CR>", { desc = "Dismiss Noi
 vim.keymap.set("n", "<leader>m", "<cmd>Mason<CR>", { desc = "Mason" })
 
 vim.keymap.set("n", "<leader>Z", "<cmd>ZenMode<CR>", { desc = "Toggle Zen Mode" })
+
+vim.keymap.set("n", "<leader>su", function() Snacks.picker.undo() end, { desc = "Undo History" })

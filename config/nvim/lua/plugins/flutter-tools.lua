@@ -3,7 +3,6 @@ return {
   dependencies = {
     "RobertBrunhage/flutter-riverpod-snippets",
     "nvim-lua/plenary.nvim",
-    "stevearc/dressing.nvim", -- optional for vim.ui.select
   },
   config = true,
   ft = "dart",
