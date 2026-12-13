@@ -22,10 +22,6 @@ return {
       widget_guides = { enabled = true },
       dev_log = { enabled = true, notify_errors = true, open_cmd = "tabedit" },
       lsp = {
-        color = {
-          enabled = true,
-          background = true,
-        },
         settings = {
           showTodos = true,
           renameFilesWithClasses = "prompt",

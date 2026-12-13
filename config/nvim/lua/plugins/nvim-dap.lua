@@ -1,17 +1,15 @@
+-- LazyVim's dap.core extra does the setup; here are only adapters and own keys
 return {
   {
     "mfussenegger/nvim-dap",
     dependencies = {
-      { "rcarriga/nvim-dap-ui" },
-      { "nvim-neotest/nvim-nio" },
-      { "theHamsta/nvim-dap-virtual-text" },
+      { "theHamsta/nvim-dap-virtual-text", opts = { commented = true } },
       { "Mgenuit/nvim-dap-kotlin", config = true },
       {
         "mfussenegger/nvim-dap-python",
         ft = "python",
-        config = function(_, _)
-          local path = "~/.local/share/nvim/mason/packages/debugpy/venv/bin/python"
-          require("dap-python").setup(path)
+        config = function()
+          require("dap-python").setup("~/.local/share/nvim/mason/packages/debugpy/venv/bin/python")
         end,
       },
     },
@@ -24,7 +22,6 @@ return {
       { "<leader>db", function() require("dap").step_back() end, desc = "Step Back", },
       { "<leader>dc", function() require("dap").continue() end, desc = "Continue", },
       { "<leader>dd", function() require("dap").disconnect() end, desc = "Disconnect", },
-      { "<leader>de", function() require("dapui").eval() end, mode = {"n", "v"}, desc = "Evaluate", },
       { "<leader>dg", function() require("dap").session() end, desc = "Get Session", },
       { "<leader>dh", function() require("dap.ui.widgets").hover() end, desc = "Hover Variables", },
       { "<leader>dS", function() require("dap.ui.widgets").scopes() end, desc = "Scopes", },
@@ -38,63 +35,48 @@ return {
       { "<leader>dx", function() require("dap").terminate() end, desc = "Terminate", },
       { "<leader>du", function() require("dap").step_out() end, desc = "Step Out", },
     },
-    opts = {
-      setup = {
-        kotlin_debug_adapter = function()
-          local dap = require("dap")
+    opts = function()
+      local dap = require("dap")
 
-          dap.adapters.kotlin = {
-            type = "executable",
-            command = "kotlin-debug-adapter",
-          }
+      dap.adapters.kotlin = {
+        type = "executable",
+        command = "kotlin-debug-adapter",
+      }
 
-          -- Configuration
-          dap.configurations.kotlin = {
-            {
-              type = "kotlin",
-              name = "launch - kotlin",
-              request = "launch",
-              projectRoot = vim.fn.getcwd() .. "/app",
-              mainClass = function()
-                return vim.fn.input("file")
-                -- return vim.fn.input("Path to main class > ", "myapp.sample.app.AppKt", "file")
-              end,
-            },
-            {
-              type = "kotlin",
-              name = "attach - kotlin",
-              request = "attach",
-              projectRoot = vim.fn.getcwd() .. "/app",
-              hostName = "localhost",
-              port = 5005,
-              timeout = 1000,
-            },
-          }
-        end,
-      },
-    },
-    config = function(plugin, opts)
-      require("nvim-dap-virtual-text").setup({
-        commented = true,
-      })
-
-      local dap, dapui = require("dap"), require("dapui")
-      dapui.setup()
-
-      dap.listeners.after.event_initialized["dapui_config"] = function()
-        dapui.open()
-      end
-      dap.listeners.before.event_terminated["dapui_config"] = function()
-        dapui.close()
-      end
-      dap.listeners.before.event_exited["dapui_config"] = function()
-        dapui.close()
-      end
-
-      -- set up debugger
-      for k, _ in pairs(opts.setup) do
-        opts.setup[k](plugin, opts)
-      end
+      dap.configurations.kotlin = {
+        {
+          type = "kotlin",
+          name = "launch - kotlin",
+          request = "launch",
+          projectRoot = vim.fn.getcwd() .. "/app",
+          mainClass = function()
+            return vim.fn.input("file")
+          end,
+        },
+        {
+          type = "kotlin",
+          name = "attach - kotlin",
+          request = "attach",
+          projectRoot = vim.fn.getcwd() .. "/app",
+          hostName = "localhost",
+          port = 5005,
+          timeout = 1000,
+        },
+      }
+    end,
+  },
+  -- <leader>du is "Step Out" here, the UI toggle is <leader>dU
+  {
+    "rcarriga/nvim-dap-ui",
+    keys = { { "<leader>du", false } },
+  },
+  -- adapters are configured above and by the extras, don't add default ones
+  {
+    "jay-babu/mason-nvim-dap.nvim",
+    optional = true,
+    opts = function(_, opts)
+      opts.automatic_installation = false
+      opts.handlers = nil
     end,
   },
 }
