@@ -10,7 +10,7 @@ Additionally you need SDKMan:
 
 ### Short way:
 
-    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/cwr10010/dotfiles/fisher/install.sh)"
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/cwr10010/dotfiles/master/install.sh)"
 
 ### What will be installed with several plugins and extensions:
 

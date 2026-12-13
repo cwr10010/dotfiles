@@ -68,7 +68,7 @@ function create_symlink() {
   ln -s $1 $2
 }
 
-BRANCH=${DOTFILES_BRANCH:-fisher}
+BRANCH=${DOTFILES_BRANCH:-master}
 if [ ! -d ~/.dotfiles ]; then
   git clone --branch "$BRANCH" https://github.com/cwr10010/dotfiles.git ~/.dotfiles
 fi
