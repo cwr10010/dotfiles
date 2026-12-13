@@ -45,8 +45,7 @@ return {
 
           dap.adapters.kotlin = {
             type = "executable",
-            command = "get_debug_adapter()",
-            args = { "--interpreter=vscode" },
+            command = "kotlin-debug-adapter",
           }
 
           -- Configuration

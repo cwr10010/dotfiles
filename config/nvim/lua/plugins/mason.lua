@@ -17,9 +17,6 @@ return {
           package_uninstalled = "✗",
         },
       },
-      opts = function(_, opts)
-        vim.list_extend(opts.ensure_installed, { "kotlin-debug-adapter" })
-      end,
     })
 
     mason_lspconfig.setup({
@@ -43,6 +40,7 @@ return {
     mason_tool_installer.setup({
       ensure_installed = {
         "ktlint",
+        "kotlin-debug-adapter",
         "prettier",
         "stylua",
         "black",
