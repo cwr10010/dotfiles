@@ -76,7 +76,11 @@ fi
 create_if_not_exists ~/.config
 create_symlink ~/.dotfiles/config/alacritty ~/.config/alacritty
 create_symlink ~/.dotfiles/config/nvim ~/.config/nvim
+mkdir -p ~/.dotfiles/config/tmux
 create_symlink ~/.dotfiles/config/tmux ~/.config/tmux
+if [ ! -d ~/.config/tmux/plugins/catppuccin/tmux ]; then
+  git clone --branch v2.1.3 https://github.com/catppuccin/tmux.git ~/.config/tmux/plugins/catppuccin/tmux
+fi
 create_symlink ~/.dotfiles/config/fish ~/.config/fish
 create_symlink ~/.dotfiles/config/starship ~/.config/starship
 
