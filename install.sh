@@ -24,14 +24,14 @@ case "$SYSTEM" in
 
 Darwin)
   echo "Found Darwin environment"
-  if [ ! -e $(which brew) ]; then
+  if ! command -v brew >/dev/null; then
     echo "Brew not found"
     exit 2
   fi
-  brew tap homebrew/cask-fonts
   brew install font-meslo-lg-nerd-font
   brew install python3 ruby
   brew install alacritty tmux fish nvim
+  brew install starship go pyenv pyenv-virtualenv
   brew install fzf git-delta bat gnu-sed rg fd lazygit trivy ast-grep
   brew install graphviz harfbuzz coreutils libevent \
     reattach-to-user-namespace maven tree ssh-copy-id wakeonlan \
@@ -57,7 +57,7 @@ function create_if_not_exists() {
 }
 
 function backup_if_exists() {
-  if [ -e $1 ]; then
+  if [ -e $1 ] || [ -L $1 ]; then
     mv $1 $1.$DATE
   fi
 }
@@ -68,28 +68,32 @@ function create_symlink() {
   ln -s $1 $2
 }
 
-git clone https://github.com/cwr10010/dotfiles.git ~/.dotfiles
+BRANCH=${DOTFILES_BRANCH:-fisher}
+if [ ! -d ~/.dotfiles ]; then
+  git clone --branch "$BRANCH" https://github.com/cwr10010/dotfiles.git ~/.dotfiles
+fi
 
 create_if_not_exists ~/.config
 create_symlink ~/.dotfiles/config/alacritty ~/.config/alacritty
 create_symlink ~/.dotfiles/config/nvim ~/.config/nvim
 create_symlink ~/.dotfiles/config/tmux ~/.config/tmux
 create_symlink ~/.dotfiles/config/fish ~/.config/fish
-create_symlink ~/.dotfiles/config/omf ~/.config/omf
+create_symlink ~/.dotfiles/config/starship ~/.config/starship
 
 create_symlink ~/.dotfiles/tmux.conf ~/.tmux.conf
 rm -rf ~/.tmux/plugins/*
 git clone https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 sh ~/.tmux/plugins/tpm/bin/install_plugins
 
-create_symlink ~/dotfiles/texmf ~/Library/texmf
-
-curl -L https://get.oh-my.fish >/tmp/install
-fish /tmp/install --path=~/.local/share/omf --config=~/.config/omf
-rm /tmp/install
-
-if [ -d ~/.config/omf ]; then
-  omf install
+if [ "$SYSTEM" = "Darwin" ]; then
+  create_symlink ~/.dotfiles/texmf ~/Library/texmf
 fi
+
+# install the plugins listed in config/fish/fish_plugins
+# fisher drops plugins from fish_plugins if a download fails, so keep a copy
+PLUGINS=~/.dotfiles/config/fish/fish_plugins
+cp "$PLUGINS" "$PLUGINS.bak"
+fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher update' || echo "fisher bootstrap failed, please run it again later"
+mv "$PLUGINS.bak" "$PLUGINS"
 
 exit 0

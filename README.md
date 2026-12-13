@@ -8,9 +8,9 @@ Additionally you need SDKMan:
 
     curl -s "https://get.sdkman.io" | bash
 
-### Short way, if /bin/sh does link to bash:
+### Short way:
 
-    sh -c "$(curl -fsSL https://raw.githubusercontent.com/cwr10010/dotfiles/master/install.sh)"
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/cwr10010/dotfiles/fisher/install.sh)"
 
 ### What will be installed with several plugins and extensions:
 

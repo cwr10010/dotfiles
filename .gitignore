@@ -9,3 +9,16 @@ config/omz/zz_local.zsh
 lazy-lock.json
 config/vale/styles
 config/tmux/plugins
+
+# managed by fisher / fish, only fish_plugins is tracked
+config/fish/fish_variables
+config/fish/completions/fisher.fish
+config/fish/completions/fzf_configure_bindings.fish
+config/fish/completions/nvm.fish
+config/fish/conf.d/fzf.fish
+config/fish/conf.d/nvm.fish
+config/fish/functions/_fzf_*.fish
+config/fish/functions/_nvm_*.fish
+config/fish/functions/fisher.fish
+config/fish/functions/fzf_configure_bindings.fish
+config/fish/functions/nvm.fish
