@@ -61,6 +61,7 @@ return {
         "markdown-oxide",
         "tflint",
         "tree-sitter-cli",
+        "markdownlint-cli2",
       },
     })
   end,
