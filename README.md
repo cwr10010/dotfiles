@@ -47,7 +47,8 @@ Install the C# server used by easy-dotnet (needs the .NET SDK):
 
 `install.sh` does not install these, although parts of the configuration need them:
 
-- .NET SDK (8 or newer), for easy-dotnet and C# projects
+- .NET SDK (8 or newer), for easy-dotnet and C# projects:
+  `brew install --cask dotnet-sdk`
 - Java 21 or newer (via SDKMan), for `jdtls` and Java projects
 - [Skim](https://skim-app.sourceforge.io), the PDF viewer used by vimtex
 - A LaTeX distribution such as MacTeX
