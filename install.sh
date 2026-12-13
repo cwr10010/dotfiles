@@ -100,4 +100,10 @@ cp "$PLUGINS" "$PLUGINS.bak"
 fish -c 'curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish | source && fisher update' || echo "fisher bootstrap failed, please run it again later"
 mv "$PLUGINS.bak" "$PLUGINS"
 
+# default venv, activated by conf.d/pyenv_default.fish
+if [ ! -d "$HOME/.pyenv/versions/default" ]; then
+  pyenv install -s 3
+  pyenv virtualenv "$(pyenv latest 3)" default
+fi
+
 exit 0
