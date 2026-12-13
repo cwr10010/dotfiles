@@ -1,5 +1,5 @@
 -- set OBSIDIAN_VAULT if the vault lives somewhere else
-local vault = vim.env.OBSIDIAN_VAULT or vim.fn.expand("~/Documents/Obsidian Vault")
+local vault = vim.env.OBSIDIAN_VAULT or vim.fn.expand("~/Documents/Obsidian")
 
 return {
   "epwalsh/obsidian.nvim",
