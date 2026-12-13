@@ -1,20 +1,47 @@
--- set OBSIDIAN_VAULT if the vault lives somewhere else
-local vault = vim.env.OBSIDIAN_VAULT or vim.fn.expand("~/Documents/Obsidian")
+-- obsidian.nvim is only used inside the vault, render-markdown only outside
+local vault_config = require("config.vault")
+local vault = vault_config.path
+
+local keys = {
+  { "<leader>on", "<cmd>ObsidianNew<cr>", desc = "New Obsidian note" },
+  { "<leader>oo", "<cmd>ObsidianSearch<cr>", desc = "Search Obsidian notes" },
+  { "<leader>os", "<cmd>ObsidianQuickSwitch<cr>", desc = "Quick Switch" },
+  { "<leader>ob", "<cmd>ObsidianBacklinks<cr>", desc = "Show location list of backlinks" },
+  { "<leader>ot", "<cmd>ObsidianTemplate<cr>", desc = "Insert template" },
+}
+
+local events = {
+  "BufReadPre " .. vault .. "/**.md",
+  "BufNewFile " .. vault .. "/**.md",
+}
 
 local plugin = {
   "epwalsh/obsidian.nvim",
   version = "*", -- recommended, use latest release instead of latest commit
   lazy = true,
   cond = vim.fn.isdirectory(vault) == 1,
-  ft = "markdown",
-
-  keys = {
-    { "<leader>on", "<cmd>ObsidianNew<cr>", desc = "New Obsidian note", mode = "n" },
-    { "<leader>oo", "<cmd>ObsidianSearch<cr>", desc = "Search Obsidian notes", mode = "n" },
-    { "<leader>os", "<cmd>ObsidianQuickSwitch<cr>", desc = "Quick Switch", mode = "n" },
-    { "<leader>ob", "<cmd>ObsidianBacklinks<cr>", desc = "Show location list of backlinks", mode = "n" },
-    { "<leader>ot", "<cmd>ObsidianTemplate<cr>", desc = "Follow link under cursor", mode = "n" },
-  },
+  event = events,
+  -- started inside the vault: keys work before a note is open
+  keys = vault_config.contains(vim.fn.getcwd() .. "/.") and keys or nil,
+  config = function(_, opts)
+    require("obsidian").setup(opts)
+    -- otherwise the keys only exist in notes of the vault
+    local function map(buf)
+      if vault_config.contains(vim.api.nvim_buf_get_name(buf)) then
+        for _, key in ipairs(keys) do
+          vim.keymap.set("n", key[1], key[2], { buffer = buf, desc = key.desc })
+        end
+      end
+    end
+    vim.api.nvim_create_autocmd("BufEnter", {
+      group = vim.api.nvim_create_augroup("obsidian_keys", { clear = true }),
+      pattern = "*.md",
+      callback = function(event)
+        map(event.buf)
+      end,
+    })
+    map(0)
+  end,
   dependencies = {
     "nvim-lua/plenary.nvim",
   },

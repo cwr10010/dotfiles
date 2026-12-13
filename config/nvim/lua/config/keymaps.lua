@@ -16,3 +16,8 @@ vim.keymap.set("n", "<leader>m", "<cmd>Mason<CR>", { desc = "Mason" })
 vim.keymap.set("n", "<leader>Z", function() Snacks.zen() end, { desc = "Toggle Zen Mode" })
 
 vim.keymap.set("n", "<leader>su", function() Snacks.picker.undo() end, { desc = "Undo History" })
+
+-- same formatters as on save
+vim.keymap.set({ "n", "x" }, "<leader>bf", function()
+  LazyVim.format({ force = true })
+end, { desc = "Format Buffer" })

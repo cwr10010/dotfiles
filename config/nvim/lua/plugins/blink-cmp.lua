@@ -8,10 +8,6 @@ return {
   },
   {
     "saghen/blink.cmp",
-    enabled = true,
-    dependencies = {
-      "rafamadriz/friendly-snippets",
-    },
     opts = {
       completion = {
         trigger = {
@@ -28,7 +24,6 @@ return {
       },
 
       appearance = {
-        use_nvim_cmp_as_default = true,
         nerd_font_variant = "mono",
       },
 
@@ -37,7 +32,6 @@ return {
       },
 
       sources = {
-        default = { "lsp", "path", "snippets", "buffer" },
         providers = {
           path = {
             opts = {
@@ -49,6 +43,5 @@ return {
         },
       },
     },
-    opts_extend = { "sources.default" },
   },
 }

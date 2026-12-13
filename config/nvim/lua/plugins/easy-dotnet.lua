@@ -4,7 +4,12 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim",
   },
-  ft = { "cs", "fsharp", "vb" },
+  ft = "cs",
+  -- project and solution files get easy-dotnet's support too
+  event = {
+    "BufReadPre *.csproj,*.sln,*.slnx",
+    "BufNewFile *.csproj,*.sln,*.slnx",
+  },
   cmd = "Dotnet",
   config = function()
     require("easy-dotnet").setup()

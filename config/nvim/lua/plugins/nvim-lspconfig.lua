@@ -1,5 +1,5 @@
 -- LazyVim sets up the servers; here are only own servers and keys.
--- omnisharp, texlab, terraformls, yamlls and jsonls come from the LazyVim extras.
+-- texlab, terraformls, yamlls and jsonls come from the LazyVim extras.
 return {
   "neovim/nvim-lspconfig",
   opts = {
@@ -12,7 +12,6 @@ return {
           { "<leader>rn", vim.lsp.buf.rename, desc = "Rename" },
           { "<leader>xd", vim.diagnostic.open_float, desc = "Line Diagnostics" },
           { "<leader>xD", "<cmd>FzfLua diagnostics_document<CR>", desc = "Buffer Diagnostics" },
-          { "<leader>bf", vim.lsp.buf.format, desc = "Format Buffer (LSP)" },
           {
             "<leader>rs",
             vim.fn.has("nvim-0.12") == 1 and "<cmd>lsp restart<CR>" or "<cmd>LspRestart<CR>",
