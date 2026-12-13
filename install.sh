@@ -30,13 +30,13 @@ Darwin)
   fi
   brew install font-meslo-lg-nerd-font
   brew install python3 ruby
-  brew install alacritty tmux fish nvim vifm
+  brew install tmux fish nvim vifm
   brew install node
   brew install starship go pyenv pyenv-virtualenv autojump keychain
   brew install fzf git-delta bat gnu-sed rg fd lazygit trivy ast-grep
   brew install graphviz harfbuzz coreutils libevent \
     reattach-to-user-namespace maven tree ssh-copy-id wakeonlan \
-    wget xz sqlite urlview uptime psutils
+    wget xz sqlite urlview psutils
 
   export TEXMF_LOCATION=Library/
   ;;
@@ -72,6 +72,30 @@ function create_symlink() {
 BRANCH=${DOTFILES_BRANCH:-master}
 if [ ! -d ~/.dotfiles ]; then
   git clone --branch "$BRANCH" https://github.com/cwr10010/dotfiles.git ~/.dotfiles
+else
+  # update an existing clone. Older ones track fish_variables, which fish
+  # rewrites all the time and would block the pull, so set it aside.
+  VARS=config/fish/fish_variables
+  SAVED=~/fish_variables.$DATE
+  if git -C ~/.dotfiles ls-files --error-unmatch "$VARS" >/dev/null 2>&1; then
+    cp ~/.dotfiles/$VARS "$SAVED"
+    git -C ~/.dotfiles checkout -q HEAD -- "$VARS"
+  fi
+  updated=true
+  git -C ~/.dotfiles checkout -q "$BRANCH" &&
+    git -C ~/.dotfiles pull --ff-only origin "$BRANCH" || updated=false
+  if [ -f "$SAVED" ]; then
+    cp "$SAVED" ~/.dotfiles/$VARS
+  fi
+  if [ "$updated" != true ]; then
+    echo "Could not update ~/.dotfiles, please check it with git status"
+    exit 1
+  fi
+fi
+
+# left over from oh-my-fish, would still load it
+if [ -e ~/.dotfiles/config/fish/conf.d/omf.fish ]; then
+  mv ~/.dotfiles/config/fish/conf.d/omf.fish ~/omf.fish.$DATE
 fi
 
 create_if_not_exists ~/.config
@@ -105,6 +129,11 @@ mv "$PLUGINS.bak" "$PLUGINS"
 if [ ! -d "$HOME/.pyenv/versions/default" ]; then
   # based on the Homebrew python, nothing to compile
   pyenv virtualenv system default
+fi
+
+# Homebrew disabled the alacritty cask, as the app isn't notarized
+if [ "$SYSTEM" = "Darwin" ] && [ ! -d /Applications/Alacritty.app ]; then
+  echo "Please install Alacritty from https://github.com/alacritty/alacritty/releases"
 fi
 
 exit 0

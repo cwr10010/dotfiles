@@ -12,6 +12,13 @@ Additionally you need SDKMan:
 
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/cwr10010/dotfiles/master/install.sh)"
 
+The same command updates an existing setup in `~/.dotfiles`, including one that
+still uses oh-my-fish.
+
+Alacritty has to be installed by hand from its
+[releases](https://github.com/alacritty/alacritty/releases), Homebrew has
+disabled the cask. macOS asks you to allow it on first start.
+
 ### What will be installed with several plugins and extensions:
 
 - [Alacritty](https://github.com/alacritty/alacritty)
