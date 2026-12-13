@@ -1,7 +1,7 @@
 -- set OBSIDIAN_VAULT if the vault lives somewhere else
 local vault = vim.env.OBSIDIAN_VAULT or vim.fn.expand("~/Documents/Obsidian")
 
-return {
+local plugin = {
   "epwalsh/obsidian.nvim",
   version = "*", -- recommended, use latest release instead of latest commit
   lazy = true,
@@ -167,3 +167,30 @@ return {
     -- see below for full list of options 👇
   },
 }
+
+local completion = {
+  "saghen/blink.cmp",
+  optional = true,
+  opts = function(_, opts)
+    if vim.fn.isdirectory(vault) == 0 then
+      return
+    end
+    -- obsidian registers nvim-cmp sources, blink.compat makes them usable
+    local sources = { "obsidian", "obsidian_new", "obsidian_tags" }
+    opts.sources.providers = opts.sources.providers or {}
+    for _, name in ipairs(sources) do
+      opts.sources.providers[name] = {
+        name = name,
+        module = "blink.compat.source",
+        -- only for notes inside the vault
+        enabled = function()
+          return vim.startswith(vim.api.nvim_buf_get_name(0), vim.fs.normalize(vault) .. "/")
+        end,
+      }
+    end
+    opts.sources.per_filetype = opts.sources.per_filetype or {}
+    opts.sources.per_filetype.markdown = vim.list_extend({ inherit_defaults = true }, sources)
+  end,
+}
+
+return { plugin, completion }
