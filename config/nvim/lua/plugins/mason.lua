@@ -1,15 +1,8 @@
+-- LazyVim installs everything in ensure_installed; only additions belong here
 return {
-  "mason-org/mason.nvim",
-  dependencies = {
-    "mason-org/mason-lspconfig.nvim",
-    "WhoIsSethDaniel/mason-tool-installer.nvim",
-  },
-  config = function()
-    local mason = require("mason")
-    local mason_lspconfig = require("mason-lspconfig")
-    local mason_tool_installer = require("mason-tool-installer")
-
-    mason.setup({
+  {
+    "mason-org/mason.nvim",
+    opts = {
       ui = {
         icons = {
           package_installed = "✓",
@@ -17,9 +10,36 @@ return {
           package_uninstalled = "✗",
         },
       },
-    })
-
-    mason_lspconfig.setup({
+      ensure_installed = {
+        "ktlint",
+        "kotlin-debug-adapter",
+        "prettier",
+        "prettierd",
+        "black",
+        "isort",
+        "flake8",
+        "mypy",
+        "ruff",
+        "pylint",
+        "debugpy",
+        "htmlhint",
+        "htmlbeautifier",
+        "jsonlint",
+        "yamllint",
+        "latexindent",
+        "java-test",
+        "vale",
+        "markdownlint-cli2",
+        "markdown-oxide",
+        "tflint",
+        "tree-sitter-cli",
+      },
+    },
+  },
+  -- language servers; needs its own config as long as nvim-lspconfig.lua replaces LazyVim's
+  {
+    "mason-org/mason-lspconfig.nvim",
+    opts = {
       ensure_installed = {
         "lua_ls",
         "gradle_ls",
@@ -34,35 +54,9 @@ return {
         "jdtls",
         "omnisharp",
       },
-      automatic_installation = true,
-    })
-
-    mason_tool_installer.setup({
-      ensure_installed = {
-        "ktlint",
-        "kotlin-debug-adapter",
-        "prettier",
-        "stylua",
-        "black",
-        "debugpy",
-        "flake8",
-        "isort",
-        "mypy",
-        "ruff",
-        "pylint",
-        "htmlhint",
-        "jsonlint",
-        "htmlbeautifier",
-        "latexindent",
-        "prettierd",
-        "java-test",
-        "vale",
-        "yamllint",
-        "markdown-oxide",
-        "tflint",
-        "tree-sitter-cli",
-        "markdownlint-cli2",
-      },
-    })
-  end,
+    },
+    config = function(_, opts)
+      require("mason-lspconfig").setup(opts)
+    end,
+  },
 }
