@@ -102,8 +102,8 @@ mv "$PLUGINS.bak" "$PLUGINS"
 
 # default venv, activated by conf.d/pyenv_default.fish
 if [ ! -d "$HOME/.pyenv/versions/default" ]; then
-  pyenv install -s 3
-  pyenv virtualenv "$(pyenv latest 3)" default
+  # based on the Homebrew python, nothing to compile
+  pyenv virtualenv system default
 fi
 
 exit 0
