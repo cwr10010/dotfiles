@@ -30,7 +30,8 @@ Darwin)
   fi
   brew install font-meslo-lg-nerd-font
   brew install python3 ruby
-  brew install alacritty tmux fish nvim
+  brew install alacritty tmux fish nvim vifm
+  brew install node
   brew install starship go pyenv pyenv-virtualenv autojump keychain
   brew install fzf git-delta bat gnu-sed rg fd lazygit trivy ast-grep
   brew install graphviz harfbuzz coreutils libevent \

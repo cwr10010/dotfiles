@@ -31,6 +31,24 @@ chsh -s (which fish)
 Initialize vale:
 ~/.local/share/nvim/mason/packages/vale/vale --config=$HOME/.config/vale/.vale.ini sync
 
+Install the Java and C# language servers with fixed versions in Neovim:
+
+    :MasonInstall jdtls@v1.63.0
+    :MasonInstall omnisharp@v1.39.15
+
+The Mason registry points to files that can't be downloaded for the current
+versions (as of December 2026). Don't update these two packages in `:Mason`
+until that is fixed; then a normal update is enough.
+
+### Notes
+
+`install.sh` does not install these, although parts of the configuration need them:
+
+- .NET SDK, for `omnisharp` and C# projects
+- Java 21 or newer (via SDKMan), for `jdtls` and Java projects
+- [Skim](https://skim-app.sourceforge.io), the PDF viewer used by vimtex
+- A LaTeX distribution such as MacTeX
+
 ### LaTeX Letter Template
 
 You can create a Scrlttr2 Letter with ease and a nice layout. These dotfiles provide Scrlttr2 .lco for that. Simply create a me.lco with your address data in the directory your .tex file of the letter will be, with the following content
