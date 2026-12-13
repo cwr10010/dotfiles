@@ -58,8 +58,5 @@ vim.opt.scrolloff = 8
 -- Place a column line
 vim.opt.colorcolumn = "80"
 
--- Python provider: the pyenv virtualenv "neovim", independent of its Python version
-local py = vim.fn.expand("$HOME/.pyenv/versions/neovim/bin/python")
-if vim.fn.executable(py) == 1 then
-  vim.g.python3_host_prog = py
-end
+-- no plugin needs the Python provider
+vim.g.loaded_python3_provider = 0
