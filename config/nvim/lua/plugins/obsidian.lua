@@ -1,7 +1,11 @@
+-- set OBSIDIAN_VAULT if the vault lives somewhere else
+local vault = vim.env.OBSIDIAN_VAULT or vim.fn.expand("~/Documents/Obsidian Vault")
+
 return {
   "epwalsh/obsidian.nvim",
   version = "*", -- recommended, use latest release instead of latest commit
   lazy = true,
+  cond = vim.fn.isdirectory(vault) == 1,
   ft = "markdown",
 
   keys = {
@@ -14,24 +18,9 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim",
   },
-  event = {
-    -- If you want to use the home shortcut '~' here you need to call 'vim.fn.expand'.
-    -- E.g. "BufReadPre " .. vim.fn.expand "~" .. "/my-vault/**.md"
-    "BufReadPre "
-      .. vim.fn.expand("~")
-      .. "/Documents/Obsidian/**.md",
-    "BufNewFile " .. vim.fn.expand("~") .. "/Documents/Obsidian/**.md",
-  },
   opts = {
     workspaces = {
-      {
-        name = "personal",
-        path = "~/Documents/Obsidian",
-      },
-      {
-        name = "work",
-        path = "~/Documents/Obsidian",
-      },
+      { name = "notes", path = vault },
     },
 
     log_level = vim.log.levels.INFO,
