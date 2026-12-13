@@ -14,6 +14,7 @@ return {
         "ktlint",
         "kotlin-debug-adapter",
         "prettier",
+        "prettierd",
         "black",
         "isort",
         "mypy",
