@@ -1,5 +1,6 @@
 -- the LazyVim dotnet extra is only used for C#, F# is switched off.
 -- Language server and debugger come from easy-dotnet, not from Mason.
+-- No csharpier: C# is formatted by the language server following .editorconfig.
 return {
   {
     "neovim/nvim-lspconfig",
@@ -10,7 +11,7 @@ return {
     "mason-org/mason.nvim",
     opts = function(_, opts)
       opts.ensure_installed = vim.tbl_filter(function(tool)
-        return tool ~= "fantomas" and tool ~= "netcoredbg"
+        return not vim.tbl_contains({ "fantomas", "netcoredbg", "csharpier" }, tool)
       end, opts.ensure_installed or {})
     end,
   },
@@ -32,6 +33,7 @@ return {
     optional = true,
     opts = function(_, opts)
       opts.formatters_by_ft.fsharp = nil
+      opts.formatters_by_ft.cs = nil
     end,
   },
 }
