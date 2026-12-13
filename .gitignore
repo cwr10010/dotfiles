@@ -22,3 +22,10 @@ config/fish/functions/_nvm_*.fish
 config/fish/functions/fisher.fish
 config/fish/functions/fzf_configure_bindings.fish
 config/fish/functions/nvm.fish
+config/fish/completions/sdk.fish
+config/fish/conf.d/sdk.fish
+config/fish/functions/__sdkman-noexport-init.sh
+config/fish/functions/fenv*.fish
+config/fish/functions/fish_top.fish
+config/fish/functions/sdk.fish
+config/fish/functions/ssh.fish
