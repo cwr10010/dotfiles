@@ -1,7 +1,9 @@
+package autojump
 package brew
+package fish-top
 package foreign-env
-package https://github.com/PatrickF1/fzf.fish
-package https://github.com/catppuccin/fish
+package fzf
+package fzf-autojump
 package keychain
 package nvm
 package sdk

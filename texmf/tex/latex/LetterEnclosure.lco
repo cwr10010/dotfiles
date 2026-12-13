@@ -1,23 +1,18 @@
-\ProvidesFile{LetterEnclosure.lco}[2017/ß2/25 lco (Carsten Rose)]
+\ProvidesFile{LetterEnclosure.lco}[2017/12/25 lco (Carsten Rose)]
 \LoadLetterOption{LetterStyle}
-\newcommand{\myName}{\myFirstname\ \myFamilyname}
 \newcommand{\myAddress}{\myStreet\ \myZipcode\ \myTown}
 % insert information into koma
 \setkomavar{fromname}{\myFirstname\ \myFamilyname}
 \setkomavar{fromaddress}{\myAddress}
-\setkomavar{fromphone}{\myCell}
-\renewcommand{\phonename}{Phone}
-\setkomavar{fromemail}{\myMail}
 \setkomavar{backaddressseparator}{. }
 \setkomavar{signature}{
 %	\includegraphics[scale=0.65]{unterschrift.png}\\
 \\
     (\myFirstname\ \myFamilyname)}
-% \setkomavar{frombank}{}
-% \setkomavar{location}{\\[8ex]\raggedleft{\footnotesize{\usekomavar{fromaddress}\\Mobil: \usekomavar{fromphone}}}}%% Beside the address field
 %---------------------------------------------------------------------------
 \setkomavar{firsthead}{
   \begin{flushright}
+    \setlength{\parskip}{0pt}
     \renewcommand{\baselinestretch}{0.8}
     \LARGE \color{firstnamecolor}\myFirstname\ \color{familynamecolor}\myFamilyname\\
     \parbox{\textwidth}{\color{footersymbolcolor}\rule{\textwidth}{1pt}}
@@ -31,11 +26,11 @@
     \centering
     \addressfont\color{addresscolor}
     \myStreet\ --\ \myZipcode\ \myTown\\
-    \ifthenelse{\isundefined{\myCell}}{}{\Mobilefone~\myCell}
-    \ifthenelse{\isundefined{\myPhone}}{}{\footersymbol\Telefon~\myPhone}
-    \ifthenelse{\isundefined{\myFax}}{}{\footersymbol\FAX~\myFax}
-    \ifthenelse{\isundefined{\myMail}}{}{\footersymbol\Letter~\myMail}
-    \ifthenelse{\isundefined{\myExtrainfo}}{}{\\\myExtrainfo}
+    \ifdef{\myCell}{\Mobilefone~\myCell}{}
+    \ifdef{\myPhone}{\footersymbol\Telefon~\myPhone}{}
+    \ifdef{\myFax}{\footersymbol\FAX~\myFax}{}
+    \ifdef{\myMail}{\footersymbol\Letter~\myMail}{}
+    \ifdef{\myExtrainfo}{\\\myExtrainfo}{}
   }
 }
 \setkomavar{place}{\myTown}

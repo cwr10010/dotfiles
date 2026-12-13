@@ -1,67 +1,53 @@
-\ProvidesFile{MyLetter.lco}[2017/ß2/25 lco (Carsten Rose)]
+\ProvidesFile{MyLetter.lco}[2017/12/25 lco (Carsten Rose)]
+%---------------------------------------------------------------------------
+% Basis-Optionen; Layout (Seitenraender, Adressfeld, Absatzabstand) kommt
+% von DIN5008B und wird weiter unten geladen.
 \KOMAoptions{
     fontsize=11pt,%%          Font size
-%---------------------------------------------------------------------------
-% Type area
-   paper=a4,%%               Sheet size
-   enlargefirstpage=on,%%    Enlarge the first page
-   pagenumber=headright,%%   Page number on the top right of the header
-%---------------------------------------------------------------------------
-% Layout
-   headsepline=on,%%         Line below the page number
-   parskip=half,%%           Space between paragraphs
-%---------------------------------------------------------------------------
-% Letterhead and address
-   fromalign=right,%%        Positioning of the letterhead
-   fromphone=on,%%           Phone number in the sender's area
-   fromrule=off,%%           Line below the sender's area (aftername, afteraddress)
-   fromfax=off,%%            Fax number
-   fromemail=on,%%           Mail address
-   fromurl=off,%%            Homepage
-   fromlogo=off,%%           Company logo
-   addrfield=on,%%           Adress field for window envelopes
-   backaddress=on,%%         ... with sender address
-   subject=beforeopening,%%  Positioning of the subject
-   locfield=narrow,%%        Additional field for the sender
-   foldmarks=off,%%           Folding mark
-   numericaldate=off,%%      Numerical date
-   refline=narrow,%%         Spread of the reference line in the type area
-%---------------------------------------------------------------------------
-% Formatting
-   draft=on%%                Draft mode
+    paper=a4,%%               Sheet size
+    enlargefirstpage=on,%%    Enlarge the first page
+    pagenumber=headright,%%   Page number on the top right of the header
+    headsepline=on,%%         Line below the page number
+    backaddress=on,%%         Sender line above the address
+    subject=beforeopening,%%  Positioning of the subject
+    foldmarks=off,%%          Folding mark
+    numericaldate=off,%%      Numerical date
+    draft=off%%               Draft mode
 }
 %---------------------------------------------------------------------------
 \usepackage[ngerman]{babel}
 \usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
 \usepackage{graphicx}
-% \usepackage{url}
+\usepackage{etoolbox}
 %---------------------------------------------------------------------------
-% Aus der moderncvstylecasual.sty:
-\usepackage{lmodern}
-\usepackage{color}
+% Fonts: Charter (Text), Heros (Sans)
+\usepackage{XCharter}
+\usepackage{tgheros}
+\usepackage{microtype}
+\usepackage{xcolor}
 \usepackage{marvosym} % symbols for footer
-\usepackage{ifthen}
-
-% \definecolor{blau}{rgb}{0.20,0.40,0.65} %blau
-% \definecolor{gruen}{rgb}{0.30,0.65,0.15} %gruen
-% \definecolor{rot}{rgb}{0.95,0.20,0.20} %rot
-% \definecolor{orange}{rgb}{0.95,0.55,0.15} %rot
+\usepackage{needspace}
+%---------------------------------------------------------------------------
 \definecolor{firstnamecolor}{rgb}{0.65,0.65,0.65}
 \definecolor{familynamecolor}{rgb}{0.45,0.45,0.45}
 \definecolor{footersymbolcolor}{rgb}{0.20,0.40,0.65}
 \definecolor{addresscolor}{rgb}{0.35,0.35,0.35} %grau
 
-\newcommand*{\addressfont}{\small\sffamily\mdseries\slshape}
+\newcommand*{\addressfont}{\small\sffamily\mdseries\itshape}
 \newcommand{\footersymbol}{~~\color{footersymbolcolor}\normalfont\textbullet\color{addresscolor}\addressfont~~~}
 %---------------------------------------------------------------------------
-% Fonts
-\setkomafont{fromname}{\sffamily \LARGE}
-\setkomafont{fromaddress}{\sffamily}%%    Instead of \small
+% KOMA-Schriftelemente
 \setkomafont{pagenumber}{\sffamily}
 \setkomafont{subject}{\mdseries}
 \setkomafont{backaddress}{\mdseries}
-\usepackage{mathptmx}%%                   Font Times
-% \usepackage{mathpazo}%%                  Font Palatino
-% \setkomafont{fromname}{\LARGE}
-
+%---------------------------------------------------------------------------
+% Abschnittsueberschrift im Brief
+\newkomafont{abschnitt}{\normalfont\bfseries}
+\newcommand*{\abschnitt}[1]{%
+  \par\needspace{6\baselineskip}\medskip
+  \noindent{\usekomafont{abschnitt}#1}\par\nopagebreak\smallskip}
+%---------------------------------------------------------------------------
+% Layout nach DIN 5008 Form B, danach Kopf wieder einschalten
+\LoadLetterOption{DIN5008B}
+\KOMAoptions{fromalign=right,firsthead=true}
+\setlength{\emergencystretch}{3em}
