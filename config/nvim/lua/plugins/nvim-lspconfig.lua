@@ -25,6 +25,8 @@ return {
       gradle_ls = {},
       kotlin_language_server = {},
       pyright = {},
+      -- flake8 lints; keep an installed ruff from starting as a server
+      ruff = { enabled = false },
       ts_ls = {},
       helm_ls = {
         settings = {
