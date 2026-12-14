@@ -18,7 +18,6 @@ local events = {
 local plugin = {
   "epwalsh/obsidian.nvim",
   version = "*", -- recommended, use latest release instead of latest commit
-  lazy = true,
   cond = vim.fn.isdirectory(vault) == 1,
   event = events,
   -- started inside the vault: keys work before a note is open

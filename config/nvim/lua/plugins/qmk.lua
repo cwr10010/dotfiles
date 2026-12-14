@@ -4,7 +4,6 @@ return {
     "joelspadin/tree-sitter-devicetree",
   },
   ft = "devicetree",
-  lazy = true,
   config = function()
     local qmk = require("qmk")
     qmk.setup({

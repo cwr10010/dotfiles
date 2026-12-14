@@ -6,7 +6,6 @@ return {
   },
   config = true,
   ft = "dart",
-  lazy = true,
   opts = function()
     return {
       ui = { border = "rounded" },
