@@ -23,7 +23,8 @@ return {
       docker_compose_language_service = {},
       dockerls = {},
       gradle_ls = {},
-      kotlin_language_server = {},
+      kotlin_lsp = {},
+      kotlin_language_server = { enabled = false }, -- unmaintained, kotlin_lsp is used instead
       pyright = {},
       -- lints and offers fixes; hover stays with pyright
       ruff = {

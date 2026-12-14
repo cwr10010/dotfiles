@@ -210,7 +210,7 @@ local completion = {
         module = "blink.compat.source",
         -- only for notes inside the vault
         enabled = function()
-          return vim.startswith(vim.api.nvim_buf_get_name(0), vim.fs.normalize(vault) .. "/")
+          return vault_config.contains(vim.api.nvim_buf_get_name(0))
         end,
       }
     end

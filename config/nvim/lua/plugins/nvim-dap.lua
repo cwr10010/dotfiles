@@ -25,6 +25,11 @@ return {
     opts = function()
       local dap = require("dap")
 
+      -- evaluated when a session starts, so it follows :cd
+      local function project_root()
+        return vim.fn.getcwd() .. "/app"
+      end
+
       dap.adapters.kotlin = {
         type = "executable",
         command = "kotlin-debug-adapter",
@@ -35,16 +40,16 @@ return {
           type = "kotlin",
           name = "launch - kotlin",
           request = "launch",
-          projectRoot = vim.fn.getcwd() .. "/app",
+          projectRoot = project_root,
           mainClass = function()
-            return vim.fn.input("file")
+            return vim.fn.input("Main class: ")
           end,
         },
         {
           type = "kotlin",
           name = "attach - kotlin",
           request = "attach",
-          projectRoot = vim.fn.getcwd() .. "/app",
+          projectRoot = project_root,
           hostName = "localhost",
           port = 5005,
           timeout = 1000,
