@@ -6,6 +6,8 @@ return {
   },
   config = true,
   ft = "dart",
+  -- fails on every dart file without the SDK
+  cond = vim.fn.executable("flutter") == 1,
   opts = function()
     return {
       ui = { border = "rounded" },

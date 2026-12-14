@@ -70,6 +70,9 @@ selection. If both are installed, `claude` is used.
 - Java 21 or newer (via SDKMan), for `jdtls` and Java projects
 - [Skim](https://skim-app.sourceforge.io), the PDF viewer used by vimtex
 - A LaTeX distribution such as MacTeX
+- Terraform, for the linter on `.tf` files: `brew install hashicorp/tap/terraform`
+- The Flutter SDK, for Dart and Flutter projects. `flutter-tools` is only loaded
+  if `flutter` is on the path: `brew install --cask flutter`
 
 ### LaTeX Letter Template
 
