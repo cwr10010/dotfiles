@@ -19,7 +19,6 @@ return {
         "isort",
         "flake8",
         "debugpy",
-        "jsonlint",
         "yamllint",
         "latexindent",
         "vale",

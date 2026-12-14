@@ -1,4 +1,6 @@
 return {
+  -- catppuccin is used
+  { "folke/tokyonight.nvim", enabled = false },
   {
     "LazyVim/LazyVim",
     opts = {

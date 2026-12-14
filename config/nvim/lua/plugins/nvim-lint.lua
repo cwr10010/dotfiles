@@ -5,7 +5,6 @@ return {
     linters_by_ft = {
       kotlin = { "ktlint" },
       python = { "flake8" },
-      json = { "jsonlint" },
       yaml = { "yamllint" },
       markdown = { "markdownlint-cli2", "vale" },
     },
