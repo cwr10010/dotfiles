@@ -9,7 +9,7 @@ return {
       yaml = { "prettierd", "prettier", stop_after_first = true },
       -- the chain of the markdown extra, with prettierd
       markdown = { "prettierd", "markdownlint-cli2", "markdown-toc" },
-      python = { "isort", "black" },
+      python = { "ruff_organize_imports", "ruff_format" },
     },
   },
 }

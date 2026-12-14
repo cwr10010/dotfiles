@@ -25,8 +25,12 @@ return {
       gradle_ls = {},
       kotlin_language_server = {},
       pyright = {},
-      -- flake8 lints; keep an installed ruff from starting as a server
-      ruff = { enabled = false },
+      -- lints and offers fixes; hover stays with pyright
+      ruff = {
+        on_attach = function(client)
+          client.server_capabilities.hoverProvider = false
+        end,
+      },
       ts_ls = {},
       helm_ls = {
         settings = {
