@@ -13,10 +13,6 @@ return {
         preset = "default",
       },
 
-      signature = {
-        enabled = true,
-      },
-
       sources = {
         providers = {
           path = {
