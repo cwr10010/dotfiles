@@ -42,7 +42,7 @@ save_to_clipboard = true
 semantic_escape_chars = ",│`|:\"' ()[]{}<>\t"
 
 [terminal.shell]
-args = ["-l", "-c", "tmux -u attach || tmux -u"]
+args = ["-l", "-c", "tmux -u new-session -A -s fish"]
 program = "/opt/homebrew/bin/fish"
 
 [window]
