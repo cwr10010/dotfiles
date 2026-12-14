@@ -13,19 +13,7 @@ vim.opt.breakindent = true
 vim.opt.path:append({ "**" })
 vim.opt.wildignore:append({ "*/node_modules/*" })
 
-vim.opt.splitkeep = "cursor"
-
--- faster CursorHold
-vim.opt.updatetime = 50
-
--- Set completeopt to have a better completion experience
-vim.opt.completeopt = { "menuone", "noselect" }
-
--- Enable access to System Clipboard
-vim.opt.clipboard = "unnamed,unnamedplus"
-
--- open files with all folds expanded
-vim.opt.foldlevelstart = 99
+vim.opt.spelllang = { "en_us" }
 
 -- Always keep 8 lines above/below cursor unless at start/end of file
 vim.opt.scrolloff = 8

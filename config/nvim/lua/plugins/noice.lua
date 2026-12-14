@@ -1,6 +1,5 @@
 return {
   "folke/noice.nvim",
-  event = "VeryLazy",
   opts = {
     routes = {
       {
@@ -11,8 +10,5 @@ return {
     presets = {
       lsp_doc_border = true,
     },
-  },
-  dependencies = {
-    "MunifTanjim/nui.nvim",
   },
 }

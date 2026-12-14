@@ -5,7 +5,6 @@ return {
     linters_by_ft = {
       kotlin = { "ktlint" },
       python = { "pylint", "mypy", "ruff" },
-      fish = { "fish" },
       json = { "jsonlint" },
       yaml = { "yamllint" },
       markdown = { "markdownlint-cli2", "vale" },

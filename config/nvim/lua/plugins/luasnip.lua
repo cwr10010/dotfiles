@@ -3,7 +3,6 @@
 -- coding.luasnip LazyExtra and then add this file
 return {
   "L3MON4D3/LuaSnip",
-  enabled = true,
   opts = function(_, opts)
     local ls = require("luasnip")
 

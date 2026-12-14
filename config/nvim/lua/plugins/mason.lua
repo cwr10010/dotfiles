@@ -25,8 +25,6 @@ return {
         "yamllint",
         "latexindent",
         "vale",
-        "markdown-oxide",
-        "tree-sitter-cli",
       },
     },
   },

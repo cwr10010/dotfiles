@@ -5,11 +5,10 @@ return {
     formatters_by_ft = {
       kotlin = { "ktlint" },
       dart = { "dart_format" },
-      fish = { "fish_indent" },
       json = { "prettierd", "prettier", stop_after_first = true },
       yaml = { "prettierd", "prettier", stop_after_first = true },
-      markdown = { "prettierd", "prettier", stop_after_first = true },
-      lua = { "stylua" },
+      -- the chain of the markdown extra, with prettierd
+      markdown = { "prettierd", "markdownlint-cli2", "markdown-toc" },
       python = { "isort", "black" },
     },
   },
