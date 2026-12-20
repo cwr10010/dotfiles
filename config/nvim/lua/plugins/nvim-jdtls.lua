@@ -8,7 +8,9 @@ return {
         maven = { downloadSources = true },
         referencesCodeLens = { enabled = true },
         references = { includeDecompiledSources = true },
-        format = { enabled = false },
+        -- jdtls formats on save (conform falls back to the LSP); for a project style
+        -- add an Eclipse profile: format = { settings = { url = "file:///path/profile.xml" } }
+        format = { enabled = true },
       },
     },
   },
