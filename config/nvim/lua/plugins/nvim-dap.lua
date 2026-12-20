@@ -35,6 +35,33 @@ return {
         command = "kotlin-debug-adapter",
       }
 
+      dap.adapters["pwa-node"] = {
+        type = "server",
+        host = "localhost",
+        port = "${port}",
+        executable = { command = "js-debug-adapter", args = { "${port}" } },
+      }
+
+      -- TypeScript needs compiled output with source maps or a runtime like tsx
+      for _, ft in ipairs({ "javascript", "typescript", "javascriptreact", "typescriptreact" }) do
+        dap.configurations[ft] = {
+          {
+            type = "pwa-node",
+            request = "launch",
+            name = "launch - current file",
+            program = "${file}",
+            cwd = "${workspaceFolder}",
+          },
+          {
+            type = "pwa-node",
+            request = "attach",
+            name = "attach - node process",
+            processId = require("dap.utils").pick_process,
+            cwd = "${workspaceFolder}",
+          },
+        }
+      end
+
       dap.configurations.kotlin = {
         {
           type = "kotlin",

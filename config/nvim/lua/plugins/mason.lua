@@ -17,6 +17,7 @@ return {
         "prettierd",
         "ruff",
         "debugpy",
+        "js-debug-adapter",
         "yamllint",
         "latexindent",
         "vale",
