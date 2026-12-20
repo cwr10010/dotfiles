@@ -13,7 +13,7 @@ vim.opt.breakindent = true
 vim.opt.path:append({ "**" })
 vim.opt.wildignore:append({ "*/node_modules/*" })
 
-vim.opt.spelllang = { "en_us" }
+vim.opt.spelllang = { "en_us", "de_de" }
 
 -- Always keep 8 lines above/below cursor unless at start/end of file
 vim.opt.scrolloff = 8
