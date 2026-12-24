@@ -10,8 +10,8 @@ vim.opt.title = true
 -- wrapped lines keep their indent
 vim.opt.breakindent = true
 
-vim.opt.path:append({ "**" })
-vim.opt.wildignore:append({ "*/node_modules/*" })
+vim.opt.path:append("**")
+vim.opt.wildignore:append("*/node_modules/*")
 
 vim.opt.spelllang = { "en_us", "de_de" }
 
