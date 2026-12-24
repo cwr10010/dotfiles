@@ -33,7 +33,7 @@ Darwin)
   brew install tmux fish nvim vifm
   brew install node
   brew install starship go pyenv pyenv-virtualenv autojump keychain
-  brew install fzf git-delta bat gnu-sed rg fd lazygit trivy ast-grep
+  brew install fzf git-delta bat gnu-sed rg fd lazygit trivy ast-grep tree-sitter-cli
   brew install graphviz harfbuzz coreutils libevent \
     reattach-to-user-namespace maven tree ssh-copy-id wakeonlan \
     wget xz sqlite urlview psutils
