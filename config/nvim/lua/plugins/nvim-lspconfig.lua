@@ -33,23 +33,7 @@ return {
         end,
       },
       ts_ls = {},
-      helm_ls = {
-        settings = {
-          ["helm-ls"] = {
-            valuesFiles = {
-              mainValuesFile = "values.yaml",
-              lintOverlayValuesFile = "values.lint.yaml",
-              additionalValuesFilesGlobPattern = "values*.yaml",
-            },
-            yamlls = {
-              path = "yaml-language-server",
-              diagnosticsLimit = 50,
-              showDiagnosticsDirectly = false,
-              config = { schemas = { kubernetes = "templates/**" }, completion = true, hover = true },
-            },
-          },
-        },
-      },
+      helm_ls = {}, -- its own defaults are what was set here before
       markdown_oxide = {
         capabilities = { workspace = { didChangeWatchedFiles = { dynamicRegistration = true } } },
       },
